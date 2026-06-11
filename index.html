@@ -1,0 +1,61 @@
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jared.com | Official Tickets</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:#fff}
+header{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#111,#333)}
+h1{font-size:48px;margin:0}
+.container{max-width:1000px;margin:auto;padding:30px}
+.card{background:#1b1b1b;border-radius:12px;padding:25px;margin:20px 0}
+input,select,button{width:100%;padding:12px;margin-top:10px;border-radius:6px;border:none}
+button{background:#d4af37;color:#000;font-weight:bold;cursor:pointer}
+.footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>Jared.com</h1>
+<p>Official Celebrity Tour & Ticket Portal</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Purchase Official Tickets</h2>
+<form>
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email Address">
+
+<select>
+<option>General Admission</option>
+<option>VIP Experience</option>
+<option>Meet & Greet Package</option>
+<option>Backstage Access</option>
+</select>
+
+<input type="number" value="1" min="1" placeholder="Quantity">
+
+<button type="submit">Secure My Tickets</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Upcoming Tour</h2>
+<p>Add your cities, dates, and venues here.</p>
+</div>
+</div>
+
+<div class="footer">
+© Jared.com — Official Fan Experience
+</div>
+</body>
+</html>
+"""
+
+path = "/mnt/data/Jared_Official_Ticket_Site.html"
+Path(path).write_text(html, encoding="utf-8")
+print(path)
