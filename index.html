@@ -1,61 +1,209 @@
-from pathlib import Path
-
-html = """<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jared.com | Official Tickets</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:#fff}
-header{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#111,#333)}
-h1{font-size:48px;margin:0}
-.container{max-width:1000px;margin:auto;padding:30px}
-.card{background:#1b1b1b;border-radius:12px;padding:25px;margin:20px 0}
-input,select,button{width:100%;padding:12px;margin-top:10px;border-radius:6px;border:none}
-button{background:#d4af37;color:#000;font-weight:bold;cursor:pointer}
-.footer{text-align:center;padding:30px;color:#aaa}
-</style>
-</head>
-<body>
-<header>
-<h1>Jared.com</h1>
-<p>Official Celebrity Tour & Ticket Portal</p>
-</header>
+<title>Jared | Official Fan Experience</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-<div class="container">
-<div class="card">
-<h2>Purchase Official Tickets</h2>
-<form>
-<input type="text" placeholder="Full Name">
-<input type="email" placeholder="Email Address">
+body{
+font-family:Arial, sans-serif;
+background:#0d0d0d;
+color:white;
+line-height:1.6;
+}
 
-<select>
-<option>General Admission</option>
-<option>VIP Experience</option>
-<option>Meet & Greet Package</option>
-<option>Backstage Access</option>
-</select>
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#111;
+position:sticky;
+top:0;
+z-index:1000;
+}
 
-<input type="number" value="1" min="1" placeholder="Quantity">
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#d4af37;
+}
 
-<button type="submit">Secure My Tickets</button>
-</form>
+nav ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+.hero{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1500&q=80');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+.hero-content p{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 30px;
+background:#d4af37;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:30px;
+}
+
+section{
+padding:80px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:40px;
+font-size:36px;
+color:#d4af37;
+}
+
+.about{
+max-width:900px;
+margin:auto;
+text-align:center;
+}
+
+.tour-card{
+background:#1a1a1a;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery div{
+height:250px;
+background:#222;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#aaa;
+}
+
+.contact-form{
+max-width:700px;
+margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:8px;
+}
+
+.contact-form button{
+width:100%;
+padding:15px;
+border:none;
+background:#d4af37;
+font-weight:bold;
+cursor:pointer;
+border-radius:8px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#111;
+color:#aaa;
+}
+
+@media(max-width:768px){
+.hero-content h1{
+font-size:40px;
+}
+
+nav{
+flex-direction:column;
+gap:10px;
+}
+}
+</style></head><body><nav>
+<div class="logo">JARED</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#tour">Tour</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav><section class="hero">
+<div class="hero-content">
+<h1>Official Fan Experience</h1>
+<p>Music • Art • Inspiration</p>
+<a href="#tour" class="btn">View Tour Dates</a>
 </div>
-
-<div class="card">
-<h2>Upcoming Tour</h2>
-<p>Add your cities, dates, and venues here.</p>
+</section><section id="about">
+<h2 class="section-title">About</h2>
+<div class="about">
+<p>
+Welcome to the fan experience portal. Discover music,
+art, creativity, tour information, and exclusive updates.
+Customize this section with your own biography and story.
+</p>
 </div>
+</section><section id="tour">
+<h2 class="section-title">Upcoming Events</h2><div class="tour-card">
+<h3>New York</h3>
+<p>Madison Square Garden • October 15</p>
+</div><div class="tour-card">
+<h3>Los Angeles</h3>
+<p>Crypto.com Arena • October 22</p>
+</div><div class="tour-card">
+<h3>London</h3>
+<p>O2 Arena • November 5</p>
+</div></section><section id="gallery">
+<h2 class="section-title">Gallery</h2><div class="gallery">
+<div>Photo 1</div>
+<div>Photo 2</div>
+<div>Photo 3</div>
+<div>Photo 4</div>
 </div>
-
-<div class="footer">
-© Jared.com — Official Fan Experience
-</div>
-</body>
+</section><section id="contact">
+<h2 class="section-title">Contact</h2><form class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button type="submit">Send Message</button>
+</form></section><footer>
+© 2026 Fan Experience Website. All Rights Reserved.
+</footer></body>
 </html>
-"""
-
-path = "/mnt/data/Jared_Official_Ticket_Site.html"
-Path(path).write_text(html, encoding="utf-8")
-print(path)
